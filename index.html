@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEHS | Operation A.3.1 — Coach's Dossier</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-page:    #f0f4f8;
+    --bg-white:   #ffffff;
+    --bg-surface: #f7fafc;
+    --bg-inset:   #eef2f7;
+    --red:        #c1121f;
+    --red-light:  #fde8ea;
+    --red-mid:    #f5a0a6;
+    --teal:       #0a7c6a;
+    --teal-light: #d9f2ec;
+    --teal-mid:   #5bbfaa;
+    --amber:      #b56a00;
+    --amber-light:#fff4d9;
+    --navy:       #0d1f3c;
+    --ink:        #1a2535;
+    --muted:      #6b7a8d;
+    --border:     #dde3ec;
+    --border-hi:  #c5cedd;
+    --mono:       'IBM Plex Mono', monospace;
+    --sans:       'IBM Plex Sans', sans-serif;
+    --head:       'Rajdhani', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-page);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 400;
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: radial-gradient(circle, #c5cedd 1px, transparent 1px);
+    background-size: 28px 28px;
+    opacity: 0.45;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* HEADER */
+  .site-header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.93);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; gap: 1.5rem;
+    height: 60px;
+    box-shadow: 0 1px 4px rgba(13,31,60,0.06);
+  }
+  .logo-badge { display: flex; align-items: center; gap: 0.6rem; }
+  .logo-cross {
+    width: 28px; height: 28px;
+    background: var(--red);
+    clip-path: polygon(36% 0%,64% 0%,64% 36%,100% 36%,100% 64%,64% 64%,64% 100%,36% 100%,36% 64%,0% 64%,0% 36%,36% 36%);
+    flex-shrink: 0;
+  }
+  .logo-text {
+    font-family: var(--head);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--navy);
+  }
+  .header-tag {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    color: var(--teal);
+    letter-spacing: 0.1em;
+    background: var(--teal-light);
+    border: 1px solid var(--teal-mid);
+    padding: 3px 10px;
+    border-radius: 2px;
+  }
+  .header-spacer { flex: 1; }
+  .progress-bar-wrap { display: flex; align-items: center; gap: 0.8rem; }
+  .progress-label {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+  .progress-dots { display: flex; gap: 6px; }
+  .progress-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--border-hi);
+    transition: background 0.3s, transform 0.3s;
+  }
+  .progress-dot.active { background: var(--teal); transform: scale(1.3); }
+  .progress-dot.done   { background: var(--teal-mid); }
+
+  /* LAYOUT */
+  .wrapper {
+    position: relative; z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 5rem;
+  }
+
+  /* HERO */
+  .hero { margin-bottom: 3rem; }
+  .hero-overline {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    color: var(--red);
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 0.7rem;
+    margin-bottom: 1rem;
+  }
+  .hero-overline::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 2px;
+    background: var(--red);
+  }
+  .hero-title {
+    font-family: var(--head);
+    font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+  .hero-title .accent { color: var(--teal); }
+  .hero-subtitle {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 620px;
+    margin-bottom: 2rem;
+    line-height: 1.75;
+  }
+
+  /* DOSSIER */
+  .dossier {
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 8px rgba(13,31,60,0.06);
+  }
+  .dossier-header {
+    background: var(--navy);
+    padding: 0.75rem 1.25rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .dossier-stamp {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    color: #ffefc0;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+  .dossier-title {
+    font-family: var(--head);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #ffffff;
+    flex: 1;
+  }
+  .dossier-body {
+    display: grid;
+    grid-template-columns: auto 1fr;
+  }
+  .athlete-avatar {
+    padding: 1.5rem;
+    display: flex; flex-direction: column; align-items: center;
+    border-right: 1px solid var(--border);
+    gap: 0.8rem;
+    min-width: 140px;
+    background: var(--bg-surface);
+  }
+  .avatar-circle {
+    width: 68px; height: 68px; border-radius: 50%;
+    background: var(--navy);
+    border: 2px solid var(--teal-mid);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--head);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .athlete-name {
+    font-family: var(--head);
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--navy);
+    text-align: center;
+  }
+  .athlete-sport {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .athlete-stats { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .stat-cell {
+    padding: 0.9rem 1.1rem;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-white);
+  }
+  .stat-cell:nth-child(3n)      { border-right: none; }
+  .stat-cell:nth-last-child(-n+3) { border-bottom: none; }
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .stat-value { font-family: var(--mono); font-size: 1rem; font-weight: 500; color: var(--ink); }
+  .stat-value.red   { color: var(--red); }
+  .stat-value.teal  { color: var(--teal); }
+  .stat-value.amber { color: var(--amber); }
+
+  /* MISSION */
+  .mission-box {
+    background: var(--teal-light);
+    border: 1px solid var(--teal-mid);
+    border-left: 3px solid var(--teal);
+    border-radius: 4px;
+    padding: 1.1rem 1.4rem;
+    margin-bottom: 2.5rem;
+  }
+  .mission-label {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .mission-text { font-size: 0.92rem; color: #1a3d35; line-height: 1.75; }
+  .mission-text strong { color: var(--teal); font-weight: 600; }
+
+  /* DIVIDER */
+  .section-divider {
+    display: flex; align-items: center; gap: 1rem;
+    margin: 2.5rem 0 1.25rem;
+  }
+  .section-divider .line { flex: 1; height: 1px; background: var(--border); }
+  .section-divider .label {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* STUDENT FORM */
+  .student-form {
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.4rem;
+    margin-bottom: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    box-shadow: 0 1px 4px rgba(13,31,60,0.05);
+  }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-label {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .form-input {
+    background: var(--bg-inset);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 0.92rem;
+    padding: 0.6rem 0.85rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+  }
+  .form-input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(10,124,106,0.1); }
+  .form-input::placeholder { color: var(--muted); opacity: 0.6; }
+
+  /* PROBLEM CARD */
+  .problem-card {
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 4px rgba(13,31,60,0.05);
+    transition: box-shadow 0.2s;
+  }
+  .problem-card:focus-within { box-shadow: 0 3px 12px rgba(13,31,60,0.1); border-color: var(--border-hi); }
+  .problem-header {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.1rem 1.4rem 1rem;
+    background: var(--navy);
+  }
+  .problem-number {
+    flex-shrink: 0;
+    width: 34px; height: 34px; border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--red-mid);
+    margin-top: 2px;
+  }
+  .problem-meta { flex: 1; }
+  .problem-tag {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.42);
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 0.4rem;
+    margin-bottom: 0.4rem;
+  }
+  .problem-tag::before { content: '▶'; font-size: 0.45rem; }
+  .problem-title {
+    font-family: var(--head);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+    line-height: 1.2;
+  }
+  .problem-body { padding: 1.25rem 1.4rem; }
+  .problem-scenario {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+    padding: 0.9rem 1.1rem;
+    background: var(--bg-inset);
+    border-left: 3px solid var(--border-hi);
+    border-radius: 2px;
+  }
+  .problem-scenario em { color: var(--ink); font-style: italic; }
+  .problem-question {
+    font-size: 0.92rem;
+    color: var(--ink);
+    font-weight: 500;
+    margin-bottom: 1rem;
+    line-height: 1.65;
+  }
+  .hint-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+  .hint-chip {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.07em;
+    background: var(--teal-light);
+    border: 1px solid var(--teal-mid);
+    color: var(--teal);
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+  .answer-box {
+    width: 100%;
+    min-height: 130px;
+    background: var(--bg-inset);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    padding: 0.85rem 1rem;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .answer-box:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(10,124,106,0.1); }
+  .answer-box::placeholder { color: var(--muted); opacity: 0.55; font-style: italic; }
+  .char-count {
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    color: var(--muted);
+    margin-top: 0.35rem;
+  }
+
+  /* ECG */
+  .ecg-line { height: 36px; width: 100%; margin: 1.5rem 0; overflow: hidden; }
+  .ecg-svg  { width: 200%; height: 100%; animation: ecgScroll 4s linear infinite; }
+  @keyframes ecgScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* SUBMIT */
+  .submit-zone { margin-top: 3rem; text-align: center; }
+  .submit-note {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.07em;
+    margin-bottom: 1.25rem;
+  }
+  .submit-btn {
+    font-family: var(--head);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: var(--teal);
+    border: none;
+    border-radius: 4px;
+    padding: 0.9rem 2.8rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    box-shadow: 0 2px 8px rgba(10,124,106,0.25);
+  }
+  .submit-btn:hover { background: #0b9a84; box-shadow: 0 4px 14px rgba(10,124,106,0.35); }
+  .submit-btn:active { transform: scale(0.98); }
+  .submit-btn:disabled { background: var(--teal-mid); cursor: not-allowed; box-shadow: none; }
+  .submit-icon { width: 17px; height: 17px; flex-shrink: 0; }
+
+  .status-msg {
+    margin-top: 1.25rem;
+    padding: 0.9rem 1.25rem;
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    line-height: 1.6;
+    display: none;
+    text-align: left;
+    white-space: pre-line;
+  }
+  .status-msg.success { display: block; background: var(--teal-light);  border: 1px solid var(--teal-mid); color: var(--teal); }
+  .status-msg.error   { display: block; background: var(--red-light);   border: 1px solid var(--red-mid);  color: var(--red); }
+  .status-msg.loading { display: block; background: var(--amber-light); border: 1px solid #e8c070;         color: var(--amber); }
+
+  /* FOOTER */
+  .site-footer {
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--border);
+    background: var(--bg-white);
+    padding: 1.25rem 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 0.5rem;
+  }
+  .footer-left, .footer-right {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  @media (max-width: 620px) {
+    .student-form { grid-template-columns: 1fr; }
+    .athlete-stats { grid-template-columns: repeat(2, 1fr); }
+    .dossier-body  { grid-template-columns: 1fr; }
+    .athlete-avatar { border-right: none; border-bottom: 1px solid var(--border); flex-direction: row; justify-content: flex-start; }
+    .stat-cell:nth-child(2n)       { border-right: none; }
+    .stat-cell:nth-last-child(-n+2){ border-bottom: none; }
+    .site-header { padding: 0 1rem; gap: 0.75rem; }
+    .header-tag  { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo-badge">
+    <div class="logo-cross"></div>
+    <span class="logo-text">SEHS · PERFORMANCE</span>
+  </div>
+  <span class="header-tag">IB DP · TOPIC A.3.1</span>
+  <div class="header-spacer"></div>
+  <div class="progress-bar-wrap">
+    <span class="progress-label">PROGRESS</span>
+    <div class="progress-dots">
+      <div class="progress-dot"></div>
+      <div class="progress-dot"></div>
+      <div class="progress-dot"></div>
+      <div class="progress-dot"></div>
+      <div class="progress-dot"></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrapper">
+
+  <section class="hero">
+    <div class="hero-overline">OPERATION COACH · QUALIFYING MISSION</div>
+    <h1 class="hero-title">Design the plan<br>of a <span class="accent">champion.</span></h1>
+    <p class="hero-subtitle">
+      You have just been hired as a high-performance coach. You have full access to
+      your athlete's dossier. Your mission: use what you already know about muscle
+      physiology and energy systems to make real training decisions.
+    </p>
+  </section>
+
+  <div class="dossier">
+    <div class="dossier-header">
+      <span class="dossier-stamp">CONFIDENTIAL</span>
+      <span class="dossier-title">ATHLETE DOSSIER · REF: #LT-400</span>
+    </div>
+    <div class="dossier-body">
+      <div class="athlete-avatar">
+        <div class="avatar-circle">LT</div>
+        <div class="athlete-name">LUCÍA TORRES</div>
+        <div class="athlete-sport">400M FLAT · SPRINT</div>
+      </div>
+      <div class="athlete-stats">
+        <div class="stat-cell"><div class="stat-label">Age</div><div class="stat-value">19 years</div></div>
+        <div class="stat-cell"><div class="stat-label">Personal best</div><div class="stat-value amber">54.8 s</div></div>
+        <div class="stat-cell"><div class="stat-label">Season target</div><div class="stat-value teal">52.5 s</div></div>
+        <div class="stat-cell"><div class="stat-label">VO₂ max</div><div class="stat-value">52 ml/kg/min</div></div>
+        <div class="stat-cell"><div class="stat-label">Type I fibres</div><div class="stat-value">48%</div></div>
+        <div class="stat-cell"><div class="stat-label">Type II fibres</div><div class="stat-value red">52%</div></div>
+        <div class="stat-cell"><div class="stat-label">Experience</div><div class="stat-value">3 years</div></div>
+        <div class="stat-cell"><div class="stat-label">Current status</div><div class="stat-value amber">Plateaued</div></div>
+        <div class="stat-cell"><div class="stat-label">Previous injuries</div><div class="stat-value">Hamstring strain</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ecg-line" aria-hidden="true">
+    <svg class="ecg-svg" viewBox="0 0 800 36" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <polyline
+        points="0,18 80,18 100,18 110,4 120,32 130,4 140,28 150,18 230,18 250,18 260,6 268,30 274,6 280,24 286,18 360,18 380,18 390,4 400,32 410,4 420,28 430,18 510,18 530,18 540,6 548,30 554,6 560,24 566,18 640,18 660,18 670,4 680,32 690,4 700,28 710,18 790,18 800,18"
+        stroke="#0a7c6a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/>
+    </svg>
+  </div>
+
+  <div class="mission-box">
+    <div class="mission-label">▶ Your mission as a coach</div>
+    <p class="mission-text">
+      Lucía has been training for <strong>6 months without a structured plan</strong> and her times
+      have stalled. Your job is to answer the <strong>5 problems</strong> in this dossier using your
+      knowledge of anatomy (A.1) and musculoskeletal physiology (A.2). You don't need to know
+      what "training principles" are yet — <strong>you are going to deduce them yourself</strong> through
+      these cases.
+    </p>
+  </div>
+
+  <div class="section-divider"><div class="line"></div><div class="label">Student identification</div><div class="line"></div></div>
+
+  <div class="student-form">
+    <div class="form-group">
+      <label class="form-label" for="studentName">Full name</label>
+      <input type="text" id="studentName" class="form-input" placeholder="Type your full name">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="studentClass">Year / Group</label>
+      <input type="text" id="studentClass" class="form-input" placeholder="e.g. Year 12 · Group A">
+    </div>
+  </div>
+
+  <div class="section-divider"><div class="line"></div><div class="label">Training problems</div><div class="line"></div></div>
+
+  <!-- PROBLEM 1 -->
+  <div class="problem-card">
+    <div class="problem-header">
+      <div class="problem-number">01</div>
+      <div class="problem-meta">
+        <div class="problem-tag">Concept at play · A.2 — Muscle fibre types</div>
+        <div class="problem-title">The wrong training plan</div>
+      </div>
+    </div>
+    <div class="problem-body">
+      <div class="problem-scenario">
+        <em>Lucía's previous coach had her performing 3 weekly sessions of heavy back squats at
+        80–90% of her 1RM (one-repetition maximum). Her maximal strength improved considerably,
+        but her 400m time barely changed throughout the entire season.</em>
+      </div>
+      <p class="problem-question">
+        Using your knowledge of muscle fibre types (Type I, IIa, IIx) and the energy systems
+        from Topic A.2, why do you think improving maximal strength did not translate into a
+        better 400m performance? What type of training would be more appropriate for a 400m event?
+      </p>
+      <div class="hint-chips">
+        <span class="hint-chip">💡 A.2 — Type I vs Type II fibres</span>
+        <span class="hint-chip">💡 A.2 — Glycolytic energy system</span>
+        <span class="hint-chip">💡 A.1 — Lower-limb muscles</span>
+      </div>
+      <textarea class="answer-box" id="r1" placeholder="Write your analysis here. Consider: which fibres does maximal strength training recruit? Which fibres does Lucía actually need for the 400m?..." rows="6"></textarea>
+      <div class="char-count"><span id="c1">0</span> words</div>
+    </div>
+  </div>
+
+  <!-- PROBLEM 2 -->
+  <div class="problem-card">
+    <div class="problem-header">
+      <div class="problem-number">02</div>
+      <div class="problem-meta">
+        <div class="problem-tag">Concept at play · A.2 — Muscle adaptation</div>
+        <div class="problem-title">The invisible plateau</div>
+      </div>
+    </div>
+    <div class="problem-body">
+      <div class="problem-scenario">
+        <em>Eight weeks ago you designed a session for Lucía: 4 × 400m at 75% effort, three times
+        per week. During the first three weeks her times improved week on week. For the past five
+        weeks, however, performance has completely levelled off. Lucía also tells you the sessions
+        now feel "easy".</em>
+      </div>
+      <p class="problem-question">
+        What has happened physiologically in Lucía's muscles to explain the lack of further
+        improvement? What change or changes would you make to her training to trigger new
+        adaptations? Justify your answer using concepts from A.2 (muscle adaptation,
+        stimulation threshold).
+      </p>
+      <div class="hint-chips">
+        <span class="hint-chip">💡 A.2 — Muscle protein synthesis</span>
+        <span class="hint-chip">💡 A.2 — Stimulation threshold</span>
+        <span class="hint-chip">💡 Think: what actually causes adaptation?</span>
+      </div>
+      <textarea class="answer-box" id="r2" placeholder="The muscle has already adapted to that stimulus. What would you need to change for it to adapt again?..." rows="6"></textarea>
+      <div class="char-count"><span id="c2">0</span> words</div>
+    </div>
+  </div>
+
+  <!-- PROBLEM 3 -->
+  <div class="problem-card">
+    <div class="problem-header">
+      <div class="problem-number">03</div>
+      <div class="problem-meta">
+        <div class="problem-tag">Concept at play · A.2 — Atrophy &amp; detraining</div>
+        <div class="problem-title">The forced break</div>
+      </div>
+    </div>
+    <div class="problem-body">
+      <div class="problem-scenario">
+        <em>Lucía suffered a medial hamstring strain and was unable to train for 7 weeks. On her
+        return, her times are significantly worse than before the injury. She also reports that her
+        legs "feel different" — heavier and far less explosive.</em>
+      </div>
+      <p class="problem-question">
+        Using your knowledge of muscle physiology (A.2), explain what changes have occurred in
+        Lucía's musculature during those 7 weeks of inactivity. How would you plan her return to
+        training? Why would it be inappropriate to restart immediately at the same volume and
+        intensity as before the injury?
+      </p>
+      <div class="hint-chips">
+        <span class="hint-chip">💡 A.2 — Muscle atrophy</span>
+        <span class="hint-chip">💡 A.2 — Loss of mitochondria</span>
+        <span class="hint-chip">💡 A.1 — Connective tissue</span>
+      </div>
+      <textarea class="answer-box" id="r3" placeholder="Think about what happens to a muscle that is not used for weeks. What structures change? Which capacities are lost, and in what order?..." rows="6"></textarea>
+      <div class="char-count"><span id="c3">0</span> words</div>
+    </div>
+  </div>
+
+  <!-- PROBLEM 4 -->
+  <div class="problem-card">
+    <div class="problem-header">
+      <div class="problem-number">04</div>
+      <div class="problem-meta">
+        <div class="problem-tag">Concept at play · A.2 — Training stimulus variables</div>
+        <div class="problem-title">Design the training week</div>
+      </div>
+    </div>
+    <div class="problem-body">
+      <div class="problem-scenario">
+        <em>Lucía has recovered and you want to design her next 4-week training block. You must
+        make decisions about 4 key variables for each session: (F) how often she trains,
+        (I) at what intensity, (T) how long each session lasts, and (T) what type of exercise
+        she performs.</em>
+      </div>
+      <p class="problem-question">
+        For each of the 4 variables (F · I · T · T), explain what factors you would consider
+        when making the decision for Lucía. For example: why should she not train all 7 days of
+        the week? Why not always at 100% intensity? Justify your reasoning with knowledge from
+        A.1 and A.2 where possible.
+      </p>
+      <div class="hint-chips">
+        <span class="hint-chip">💡 F — Frequency</span>
+        <span class="hint-chip">💡 I — Intensity</span>
+        <span class="hint-chip">💡 T — Time / duration</span>
+        <span class="hint-chip">💡 T — Type of exercise</span>
+        <span class="hint-chip">💡 A.2 — Muscle recovery</span>
+      </div>
+      <textarea class="answer-box" id="r4" placeholder="Analyse each variable separately (F, I, T, T). What determines how many days she trains? What determines how hard?..." rows="8"></textarea>
+      <div class="char-count"><span id="c4">0</span> words</div>
+    </div>
+  </div>
+
+  <!-- PROBLEM 5 -->
+  <div class="problem-card">
+    <div class="problem-header">
+      <div class="problem-number">05</div>
+      <div class="problem-meta">
+        <div class="problem-tag">Synthesis · Deducing the principles</div>
+        <div class="problem-title">Name the rules of the game</div>
+      </div>
+    </div>
+    <div class="problem-body">
+      <div class="problem-scenario">
+        <em>You have solved four real training cases. In each one you made decisions grounded in
+        physiology. Now it is time to make explicit what you have already learnt intuitively.</em>
+      </div>
+      <p class="problem-question">
+        Reviewing your four previous answers, can you identify between 3 and 5 general "rules"
+        or principles that any coach should follow when designing a training programme? Try to
+        give each one a name (you can invent names if you don't know them yet) and briefly
+        explain what each one means.
+      </p>
+      <div class="hint-chips">
+        <span class="hint-chip">💡 Problem 1 → what type of exercise?</span>
+        <span class="hint-chip">💡 Problem 2 → what happens over time?</span>
+        <span class="hint-chip">💡 Problem 3 → what happens without training?</span>
+        <span class="hint-chip">💡 Problem 4 → which variables do I control?</span>
+      </div>
+      <textarea class="answer-box" id="r5" placeholder='Write your list of principles here. Example: "Rule 1 — Training must resemble competition because..."' rows="8"></textarea>
+      <div class="char-count"><span id="c5">0</span> words</div>
+    </div>
+  </div>
+
+  <div class="submit-zone">
+    <p class="submit-note">// Review your answers before submitting · Data is saved to the class register</p>
+    <button class="submit-btn" id="submitBtn" onclick="submitForm()">
+      <svg class="submit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="22 2 15 22 11 13 2 9 22 2"/>
+      </svg>
+      Submit dossier to register
+    </button>
+    <div class="status-msg" id="statusMsg"></div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <span class="footer-left">SEHS · IB DP · TOPIC A.3.1 — TRAINING QUALITIES</span>
+  <span class="footer-right">PBL Activity · <span id="year"></span></span>
+</footer>
+
+<script>
+// ── CONFIGURATION ─────────────────────────────────────────────────
+// 1. Create a Google Sheet in your Drive
+// 2. Open Apps Script  (Extensions › Apps Script)
+// 3. Paste the contents of apps-script.gs and save
+// 4. Deploy › New deployment › Web app › Access: Anyone
+// 5. Copy the deployment URL and paste it below
+const SCRIPT_URL = https://script.google.com/macros/s/AKfycbwCenICe_v3V9oD_j-Z_UkRVuYKLsSPlIBTuFkMLyFj0hmfyAJYpCsAG9kC_7ysq33s/exec;
+// ──────────────────────────────────────────────────────────────────
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const fields = ['r1','r2','r3','r4','r5'];
+fields.forEach((id, i) => {
+  const ta      = document.getElementById(id);
+  const counter = document.getElementById('c' + (i + 1));
+  ta.addEventListener('input', () => {
+    const words = ta.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+    counter.textContent = words;
+    updateProgress();
+  });
+});
+
+function updateProgress() {
+  const dots = document.querySelectorAll('.progress-dot');
+  fields.forEach((id, i) => {
+    const words = document.getElementById(id).value.trim().split(/\s+/).filter(w => w.length > 0).length;
+    dots[i].classList.remove('active', 'done');
+    if      (words >= 30) dots[i].classList.add('done');
+    else if (words >   0) dots[i].classList.add('active');
+  });
+}
+
+async function submitForm() {
+  const name  = document.getElementById('studentName').value.trim();
+  const clase = document.getElementById('studentClass').value.trim();
+  const r1    = document.getElementById('r1').value.trim();
+  const r2    = document.getElementById('r2').value.trim();
+  const r3    = document.getElementById('r3').value.trim();
+  const r4    = document.getElementById('r4').value.trim();
+  const r5    = document.getElementById('r5').value.trim();
+  const btn   = document.getElementById('submitBtn');
+
+  document.getElementById('statusMsg').className = 'status-msg';
+
+  if (!name)                             { showStatus('error', '⚠  Student name is required.');                        return; }
+  if (!clase)                            { showStatus('error', '⚠  Year / group is required.');                        return; }
+  if (!r1 || !r2 || !r3 || !r4 || !r5) { showStatus('error', '⚠  Please complete all 5 answers before submitting.'); return; }
+  if (SCRIPT_URL === 'PASTE_YOUR_APPS_SCRIPT_URL_HERE') {
+    showStatus('error', '⚠  Apps Script URL not configured. Contact your teacher.');
+    return;
+  }
+
+  btn.disabled = true;
+  showStatus('loading', '↻  Submitting dossier to the register… please wait.');
+
+  const body = new URLSearchParams({
+    nombre:     name,
+    curso:      clase,
+    respuesta1: r1,
+    respuesta2: r2,
+    respuesta3: r3,
+    respuesta4: r4,
+    respuesta5: r5,
+    timestamp:  new Date().toISOString()
+  });
+
+  try {
+    await fetch(SCRIPT_URL, {
+      method:  'POST',
+      mode:    'no-cors',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body:    body.toString()
+    });
+    showStatus('success',
+      '✓  Dossier submitted successfully to the class register.\n' +
+      '   Student: ' + name + '  |  Group: ' + clase + '\n' +
+      '   ' + new Date().toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })
+    );
+    btn.textContent = '✓  Submitted';
+  } catch (err) {
+    showStatus('error', '✗  Connection error. Check your internet access and try again.\n   Detail: ' + err.message);
+    btn.disabled = false;
+  }
+}
+
+function showStatus(type, text) {
+  const msg = document.getElementById('statusMsg');
+  msg.className  = 'status-msg ' + type;
+  msg.textContent = text;
+  msg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+</body>
+</html>
