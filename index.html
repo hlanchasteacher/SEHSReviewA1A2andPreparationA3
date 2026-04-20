@@ -3,852 +3,917 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SEHS | Operation A.3.1 — Coach's Dossier</title>
+<title>SEHS · A.3.1 Training Principles Review</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg-page:    #f0f4f8;
-    --bg-white:   #ffffff;
-    --bg-surface: #f7fafc;
-    --bg-inset:   #eef2f7;
-    --red:        #c1121f;
-    --red-light:  #fde8ea;
-    --red-mid:    #f5a0a6;
-    --teal:       #0a7c6a;
-    --teal-light: #d9f2ec;
-    --teal-mid:   #5bbfaa;
-    --amber:      #b56a00;
-    --amber-light:#fff4d9;
-    --navy:       #0d1f3c;
-    --ink:        #1a2535;
-    --muted:      #6b7a8d;
-    --border:     #dde3ec;
-    --border-hi:  #c5cedd;
-    --mono:       'IBM Plex Mono', monospace;
-    --sans:       'IBM Plex Sans', sans-serif;
-    --head:       'Rajdhani', sans-serif;
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+:root {
+  --bg-page:    #f0f4f8;
+  --bg-white:   #ffffff;
+  --bg-surface: #f7fafc;
+  --bg-inset:   #eef2f7;
+  --red:        #c1121f;
+  --red-light:  #fde8ea;
+  --red-mid:    #f5a0a6;
+  --teal:       #0a7c6a;
+  --teal-light: #d9f2ec;
+  --teal-mid:   #5bbfaa;
+  --amber:      #b56a00;
+  --amber-light:#fff4d9;
+  --amber-mid:  #e8c070;
+  --navy:       #0d1f3c;
+  --ink:        #1a2535;
+  --muted:      #6b7a8d;
+  --border:     #dde3ec;
+  --border-hi:  #c5cedd;
+  --mono:       'IBM Plex Mono', monospace;
+  --sans:       'IBM Plex Sans', sans-serif;
+  --head:       'Rajdhani', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg-page);
+  color: var(--ink);
+  font-family: var(--sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: radial-gradient(circle, #c5cedd 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+}
 
-  body {
-    background: var(--bg-page);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-weight: 400;
-    line-height: 1.7;
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
+/* HEADER */
+.header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.93);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  height: 60px;
+  display: flex; align-items: center; gap: 1.25rem;
+  box-shadow: 0 1px 4px rgba(13,31,60,0.06);
+}
+.logo-badge { display: flex; align-items: center; gap: 0.6rem; }
+.logo-cross {
+  width: 26px; height: 26px;
+  background: var(--red);
+  clip-path: polygon(36% 0%,64% 0%,64% 36%,100% 36%,100% 64%,64% 64%,64% 100%,36% 100%,36% 64%,0% 64%,0% 36%,36% 36%);
+  flex-shrink: 0;
+}
+.logo-text {
+  font-family: var(--head);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--navy);
+}
+.header-tag {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  color: var(--teal);
+  letter-spacing: 0.1em;
+  background: var(--teal-light);
+  border: 1px solid var(--teal-mid);
+  padding: 3px 9px;
+  border-radius: 2px;
+}
+.header-spacer { flex: 1; }
+.progress-wrap { display: flex; align-items: center; gap: 0.75rem; }
+.progress-label {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+.progress-track {
+  width: 110px; height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal), #0a5fa6);
+  border-radius: 2px;
+  transition: width 0.5s ease;
+}
 
-  body::before {
-    content: '';
-    position: fixed; inset: 0;
-    background-image: radial-gradient(circle, #c5cedd 1px, transparent 1px);
-    background-size: 28px 28px;
-    opacity: 0.45;
-    pointer-events: none;
-    z-index: 0;
-  }
+/* LAYOUT */
+.wrapper {
+  position: relative; z-index: 1;
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem;
+}
 
-  /* HEADER */
-  .site-header {
-    position: sticky; top: 0; z-index: 100;
-    background: rgba(255,255,255,0.93);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-    padding: 0 2rem;
-    display: flex; align-items: center; gap: 1.5rem;
-    height: 60px;
-    box-shadow: 0 1px 4px rgba(13,31,60,0.06);
-  }
-  .logo-badge { display: flex; align-items: center; gap: 0.6rem; }
-  .logo-cross {
-    width: 28px; height: 28px;
-    background: var(--red);
-    clip-path: polygon(36% 0%,64% 0%,64% 36%,100% 36%,100% 64%,64% 64%,64% 100%,36% 100%,36% 64%,0% 64%,0% 36%,36% 36%);
-    flex-shrink: 0;
-  }
-  .logo-text {
-    font-family: var(--head);
-    font-size: 1rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: var(--navy);
-  }
-  .header-tag {
-    font-family: var(--mono);
-    font-size: 0.62rem;
-    color: var(--teal);
-    letter-spacing: 0.1em;
-    background: var(--teal-light);
-    border: 1px solid var(--teal-mid);
-    padding: 3px 10px;
-    border-radius: 2px;
-  }
-  .header-spacer { flex: 1; }
-  .progress-bar-wrap { display: flex; align-items: center; gap: 0.8rem; }
-  .progress-label {
-    font-family: var(--mono);
-    font-size: 0.6rem;
-    color: var(--muted);
-    letter-spacing: 0.08em;
-  }
-  .progress-dots { display: flex; gap: 6px; }
-  .progress-dot {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: var(--border-hi);
-    transition: background 0.3s, transform 0.3s;
-  }
-  .progress-dot.active { background: var(--teal); transform: scale(1.3); }
-  .progress-dot.done   { background: var(--teal-mid); }
+/* START SCREEN */
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  color: var(--red);
+  text-transform: uppercase;
+  display: flex; align-items: center; gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 24px; height: 2px;
+  background: var(--red);
+}
+.hero-title {
+  font-family: var(--head);
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  color: var(--navy);
+  margin-bottom: 0.6rem;
+}
+.hero-title .accent { color: var(--teal); }
+.hero-sub {
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--muted);
+  max-width: 580px;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+.mission-box {
+  background: var(--teal-light);
+  border: 1px solid var(--teal-mid);
+  border-left: 3px solid var(--teal);
+  border-radius: 4px;
+  padding: 1rem 1.3rem;
+  margin-bottom: 2rem;
+}
+.mission-label {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: var(--teal);
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+.mission-text { font-size: 0.88rem; color: #1a3d35; line-height: 1.75; }
+.mission-text strong { color: var(--teal); font-weight: 600; }
+.chips-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+.chip {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.07em;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid;
+}
+.chip-g { color: var(--teal);  border-color: var(--teal-mid);  background: var(--teal-light); }
+.chip-r { color: var(--red);   border-color: var(--red-mid);   background: var(--red-light); }
+.chip-a { color: var(--amber); border-color: var(--amber-mid); background: var(--amber-light); }
 
-  /* LAYOUT */
-  .wrapper {
-    position: relative; z-index: 1;
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 2.5rem 1.5rem 5rem;
-  }
+/* Divider */
+.divider {
+  display: flex; align-items: center; gap: 1rem;
+  margin: 2rem 0 1.5rem;
+}
+.divider .line { flex: 1; height: 1px; background: var(--border); }
+.divider .lbl {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
 
-  /* HERO */
-  .hero { margin-bottom: 3rem; }
-  .hero-overline {
-    font-family: var(--mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.18em;
-    color: var(--red);
-    text-transform: uppercase;
-    display: flex; align-items: center; gap: 0.7rem;
-    margin-bottom: 1rem;
-  }
-  .hero-overline::before {
-    content: '';
-    display: inline-block;
-    width: 24px; height: 2px;
-    background: var(--red);
-  }
-  .hero-title {
-    font-family: var(--head);
-    font-size: clamp(2.2rem, 5.5vw, 3.6rem);
-    font-weight: 700;
-    line-height: 1.05;
-    letter-spacing: 0.02em;
-    color: var(--navy);
-    margin-bottom: 0.5rem;
-  }
-  .hero-title .accent { color: var(--teal); }
-  .hero-subtitle {
-    font-size: 1rem;
-    font-weight: 300;
-    color: var(--muted);
-    max-width: 620px;
-    margin-bottom: 2rem;
-    line-height: 1.75;
-  }
+/* Name block */
+.name-block {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 4px rgba(13,31,60,0.05);
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+}
+.name-label {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+.name-input {
+  flex: 1; min-width: 200px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  padding: 0.55rem 0.85rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.name-input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(10,124,106,0.1); }
+.name-input.error { border-color: var(--red); }
 
-  /* DOSSIER */
-  .dossier {
-    background: var(--bg-white);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    overflow: hidden;
-    margin-bottom: 2rem;
-    box-shadow: 0 2px 8px rgba(13,31,60,0.06);
-  }
-  .dossier-header {
-    background: var(--navy);
-    padding: 0.75rem 1.25rem;
-    display: flex; align-items: center; gap: 1rem;
-  }
-  .dossier-stamp {
-    font-family: var(--mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.12em;
-    color: #ffefc0;
-    background: rgba(255,255,255,0.1);
-    border: 1px solid rgba(255,255,255,0.2);
-    padding: 3px 8px;
-    border-radius: 2px;
-  }
-  .dossier-title {
-    font-family: var(--head);
-    font-size: 0.9rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: #ffffff;
-    flex: 1;
-  }
-  .dossier-body {
-    display: grid;
-    grid-template-columns: auto 1fr;
-  }
-  .athlete-avatar {
-    padding: 1.5rem;
-    display: flex; flex-direction: column; align-items: center;
-    border-right: 1px solid var(--border);
-    gap: 0.8rem;
-    min-width: 140px;
-    background: var(--bg-surface);
-  }
-  .avatar-circle {
-    width: 68px; height: 68px; border-radius: 50%;
-    background: var(--navy);
-    border: 2px solid var(--teal-mid);
-    display: flex; align-items: center; justify-content: center;
-    font-family: var(--head);
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: #ffffff;
-  }
-  .athlete-name {
-    font-family: var(--head);
-    font-size: 0.88rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--navy);
-    text-align: center;
-  }
-  .athlete-sport {
-    font-family: var(--mono);
-    font-size: 0.58rem;
-    color: var(--muted);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    text-align: center;
-  }
-  .athlete-stats { display: grid; grid-template-columns: repeat(3, 1fr); }
-  .stat-cell {
-    padding: 0.9rem 1.1rem;
-    border-right: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    background: var(--bg-white);
-  }
-  .stat-cell:nth-child(3n)      { border-right: none; }
-  .stat-cell:nth-last-child(-n+3) { border-bottom: none; }
-  .stat-label {
-    font-family: var(--mono);
-    font-size: 0.58rem;
-    color: var(--muted);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 0.3rem;
-  }
-  .stat-value { font-family: var(--mono); font-size: 1rem; font-weight: 500; color: var(--ink); }
-  .stat-value.red   { color: var(--red); }
-  .stat-value.teal  { color: var(--teal); }
-  .stat-value.amber { color: var(--amber); }
+/* Buttons */
+.btn-primary {
+  font-family: var(--head);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--teal);
+  border: none;
+  border-radius: 4px;
+  padding: 0.8rem 2.2rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px rgba(10,124,106,0.25);
+}
+.btn-primary:hover  { background: #0b9a84; box-shadow: 0 4px 14px rgba(10,124,106,0.35); }
+.btn-primary:active { transform: scale(0.98); }
+.btn-primary:disabled { background: var(--teal-mid); cursor: not-allowed; box-shadow: none; }
+.btn-ghost {
+  font-family: var(--head);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.55rem 1.3rem;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.btn-ghost:hover { color: var(--ink); border-color: var(--border-hi); }
 
-  /* MISSION */
-  .mission-box {
-    background: var(--teal-light);
-    border: 1px solid var(--teal-mid);
-    border-left: 3px solid var(--teal);
-    border-radius: 4px;
-    padding: 1.1rem 1.4rem;
-    margin-bottom: 2.5rem;
-  }
-  .mission-label {
-    font-family: var(--mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.15em;
-    color: var(--teal);
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
-  }
-  .mission-text { font-size: 0.92rem; color: #1a3d35; line-height: 1.75; }
-  .mission-text strong { color: var(--teal); font-weight: 600; }
+/* QUESTION CARD */
+.q-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(13,31,60,0.06);
+  animation: fadeUp 0.3s ease;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.q-head {
+  background: var(--navy);
+  padding: 0.8rem 1.3rem;
+  display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap;
+}
+.q-num {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.4);
+}
+.q-topic-tag {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  padding: 2px 8px;
+  border-radius: 2px;
+  border: 1px solid;
+}
+.q-type-tag {
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.3);
+  margin-left: auto;
+}
+.q-body { padding: 1.3rem 1.4rem; }
+.q-text {
+  font-size: 0.96rem;
+  font-weight: 500;
+  line-height: 1.68;
+  color: var(--ink);
+  margin-bottom: 1.2rem;
+}
 
-  /* DIVIDER */
-  .section-divider {
-    display: flex; align-items: center; gap: 1rem;
-    margin: 2.5rem 0 1.25rem;
-  }
-  .section-divider .line { flex: 1; height: 1px; background: var(--border); }
-  .section-divider .label {
-    font-family: var(--mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.14em;
-    color: var(--muted);
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
+/* MCQ */
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+.opt-btn {
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  padding: 0.7rem 0.9rem;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s;
+  display: flex; align-items: flex-start; gap: 0.55rem;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--teal); background: var(--teal-light); }
+.opt-btn.correct { border-color: var(--teal); background: var(--teal-light); color: var(--teal); }
+.opt-btn.wrong   { border-color: var(--red);  background: var(--red-light);  color: var(--red); }
+.opt-btn.missed  { border-color: var(--teal-mid); background: rgba(91,191,170,0.08); }
+.opt-btn:disabled { cursor: default; }
+.opt-letter {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  min-width: 16px;
+  margin-top: 2px;
+  opacity: 0.5;
+}
 
-  /* STUDENT FORM */
-  .student-form {
-    background: var(--bg-white);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 1.4rem;
-    margin-bottom: 2.5rem;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    box-shadow: 0 1px 4px rgba(13,31,60,0.05);
-  }
-  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
-  .form-label {
-    font-family: var(--mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.1em;
-    color: var(--muted);
-    text-transform: uppercase;
-  }
-  .form-input {
-    background: var(--bg-inset);
-    border: 1px solid var(--border);
-    border-radius: 3px;
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 0.92rem;
-    padding: 0.6rem 0.85rem;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
-    width: 100%;
-  }
-  .form-input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(10,124,106,0.1); }
-  .form-input::placeholder { color: var(--muted); opacity: 0.6; }
+/* Short answer */
+.answer-ta {
+  width: 100%;
+  min-height: 115px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  padding: 0.8rem 1rem;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  margin-bottom: 0.4rem;
+}
+.answer-ta:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(10,124,106,0.1); }
+.answer-ta::placeholder { color: var(--muted); opacity: 0.55; font-style: italic; }
+.answer-ta.error { border-color: var(--red); }
+.word-count {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  color: var(--muted);
+  text-align: right;
+  margin-bottom: 0.9rem;
+}
 
-  /* PROBLEM CARD */
-  .problem-card {
-    background: var(--bg-white);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    overflow: hidden;
-    margin-bottom: 1.5rem;
-    box-shadow: 0 1px 4px rgba(13,31,60,0.05);
-    transition: box-shadow 0.2s;
-  }
-  .problem-card:focus-within { box-shadow: 0 3px 12px rgba(13,31,60,0.1); border-color: var(--border-hi); }
-  .problem-header {
-    display: flex; align-items: flex-start; gap: 1rem;
-    padding: 1.1rem 1.4rem 1rem;
-    background: var(--navy);
-  }
-  .problem-number {
-    flex-shrink: 0;
-    width: 34px; height: 34px; border-radius: 50%;
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.2);
-    display: flex; align-items: center; justify-content: center;
-    font-family: var(--mono);
-    font-size: 0.82rem;
-    font-weight: 500;
-    color: var(--red-mid);
-    margin-top: 2px;
-  }
-  .problem-meta { flex: 1; }
-  .problem-tag {
-    font-family: var(--mono);
-    font-size: 0.58rem;
-    letter-spacing: 0.1em;
-    color: rgba(255,255,255,0.42);
-    text-transform: uppercase;
-    display: flex; align-items: center; gap: 0.4rem;
-    margin-bottom: 0.4rem;
-  }
-  .problem-tag::before { content: '▶'; font-size: 0.45rem; }
-  .problem-title {
-    font-family: var(--head);
-    font-size: 1.2rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: #ffffff;
-    line-height: 1.2;
-  }
-  .problem-body { padding: 1.25rem 1.4rem; }
-  .problem-scenario {
-    font-size: 0.88rem;
-    color: var(--muted);
-    line-height: 1.8;
-    margin-bottom: 1rem;
-    padding: 0.9rem 1.1rem;
-    background: var(--bg-inset);
-    border-left: 3px solid var(--border-hi);
-    border-radius: 2px;
-  }
-  .problem-scenario em { color: var(--ink); font-style: italic; }
-  .problem-question {
-    font-size: 0.92rem;
-    color: var(--ink);
-    font-weight: 500;
-    margin-bottom: 1rem;
-    line-height: 1.65;
-  }
-  .hint-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
-  .hint-chip {
-    font-family: var(--mono);
-    font-size: 0.58rem;
-    letter-spacing: 0.07em;
-    background: var(--teal-light);
-    border: 1px solid var(--teal-mid);
-    color: var(--teal);
-    padding: 3px 10px;
-    border-radius: 20px;
-  }
-  .answer-box {
-    width: 100%;
-    min-height: 130px;
-    background: var(--bg-inset);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 0.9rem;
-    line-height: 1.7;
-    padding: 0.85rem 1rem;
-    resize: vertical;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
-  }
-  .answer-box:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(10,124,106,0.1); }
-  .answer-box::placeholder { color: var(--muted); opacity: 0.55; font-style: italic; }
-  .char-count {
-    text-align: right;
-    font-family: var(--mono);
-    font-size: 0.6rem;
-    color: var(--muted);
-    margin-top: 0.35rem;
-  }
+/* Feedback */
+.feedback-box {
+  border-radius: 4px;
+  padding: 1rem 1.2rem;
+  border-left: 3px solid;
+  margin-top: 0.75rem;
+  display: none;
+}
+.feedback-box.show { display: block; animation: fadeUp 0.3s ease; }
+.feedback-box.loading { border-color: var(--amber); background: var(--amber-light); }
+.feedback-box.ai      { border-color: var(--teal);  background: var(--teal-light); }
+.feedback-box.correct { border-color: var(--teal);  background: var(--teal-light); }
+.feedback-box.wrong   { border-color: var(--red);   background: var(--red-light); }
+.fb-label {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.45rem;
+}
+.fb-label.teal  { color: var(--teal); }
+.fb-label.amber { color: var(--amber); }
+.fb-label.red   { color: var(--red); }
+.fb-text { font-size: 0.87rem; line-height: 1.72; color: var(--ink); }
 
-  /* ECG */
-  .ecg-line { height: 36px; width: 100%; margin: 1.5rem 0; overflow: hidden; }
-  .ecg-svg  { width: 200%; height: 100%; animation: ecgScroll 4s linear infinite; }
-  @keyframes ecgScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+/* Actions */
+.q-actions {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 1rem; flex-wrap: wrap; gap: 0.5rem;
+}
 
-  /* SUBMIT */
-  .submit-zone { margin-top: 3rem; text-align: center; }
-  .submit-note {
-    font-family: var(--mono);
-    font-size: 0.65rem;
-    color: var(--muted);
-    letter-spacing: 0.07em;
-    margin-bottom: 1.25rem;
-  }
-  .submit-btn {
-    font-family: var(--head);
-    font-size: 1rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #ffffff;
-    background: var(--teal);
-    border: none;
-    border-radius: 4px;
-    padding: 0.9rem 2.8rem;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
-    display: inline-flex; align-items: center; gap: 0.75rem;
-    box-shadow: 0 2px 8px rgba(10,124,106,0.25);
-  }
-  .submit-btn:hover { background: #0b9a84; box-shadow: 0 4px 14px rgba(10,124,106,0.35); }
-  .submit-btn:active { transform: scale(0.98); }
-  .submit-btn:disabled { background: var(--teal-mid); cursor: not-allowed; box-shadow: none; }
-  .submit-icon { width: 17px; height: 17px; flex-shrink: 0; }
+/* Dots animation */
+.dots span {
+  display: inline-block;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--amber);
+  margin-right: 3px;
+  animation: blink 1.2s infinite;
+}
+.dots span:nth-child(2) { animation-delay: 0.2s; }
+.dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes blink {
+  0%,80%,100% { transform: scale(0.6); opacity: 0.4; }
+  40%         { transform: scale(1.1); opacity: 1; }
+}
 
-  .status-msg {
-    margin-top: 1.25rem;
-    padding: 0.9rem 1.25rem;
-    border-radius: 4px;
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.05em;
-    line-height: 1.6;
-    display: none;
-    text-align: left;
-    white-space: pre-line;
-  }
-  .status-msg.success { display: block; background: var(--teal-light);  border: 1px solid var(--teal-mid); color: var(--teal); }
-  .status-msg.error   { display: block; background: var(--red-light);   border: 1px solid var(--red-mid);  color: var(--red); }
-  .status-msg.loading { display: block; background: var(--amber-light); border: 1px solid #e8c070;         color: var(--amber); }
+/* SUMMARY */
+.summary { display: none; }
+.summary.show { display: block; animation: fadeUp 0.4s ease; }
+.score-panel {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(13,31,60,0.06);
+}
+.score-circle {
+  width: 110px; height: 110px; border-radius: 50%;
+  border: 3px solid var(--border);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  margin: 0 auto 1.2rem;
+}
+.score-big {
+  font-family: var(--head);
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--navy);
+}
+.score-of { font-family: var(--mono); font-size: 0.65rem; color: var(--muted); }
+.summary-title {
+  font-family: var(--head);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.4rem;
+}
+.summary-msg {
+  font-size: 0.88rem; color: var(--muted);
+  max-width: 480px; margin: 0 auto; line-height: 1.7;
+}
+.breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 2rem;
+}
+.bd-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.9rem 1.1rem;
+  box-shadow: 0 1px 4px rgba(13,31,60,0.04);
+}
+.bd-topic {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+.bd-score {
+  font-family: var(--head);
+  font-size: 1.7rem; font-weight: 700; line-height: 1;
+  color: var(--navy); margin-bottom: 0.4rem;
+}
+.bd-bar { height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.bd-fill { height: 100%; border-radius: 2px; transition: width 0.8s 0.3s ease; }
 
-  /* FOOTER */
-  .site-footer {
-    position: relative; z-index: 1;
-    border-top: 1px solid var(--border);
-    background: var(--bg-white);
-    padding: 1.25rem 2rem;
-    display: flex; justify-content: space-between; align-items: center;
-    flex-wrap: wrap; gap: 0.5rem;
-  }
-  .footer-left, .footer-right {
-    font-family: var(--mono);
-    font-size: 0.6rem;
-    color: var(--muted);
-    letter-spacing: 0.08em;
-  }
+.center { text-align: center; }
+.hidden { display: none !important; }
 
-  @media (max-width: 620px) {
-    .student-form { grid-template-columns: 1fr; }
-    .athlete-stats { grid-template-columns: repeat(2, 1fr); }
-    .dossier-body  { grid-template-columns: 1fr; }
-    .athlete-avatar { border-right: none; border-bottom: 1px solid var(--border); flex-direction: row; justify-content: flex-start; }
-    .stat-cell:nth-child(2n)       { border-right: none; }
-    .stat-cell:nth-last-child(-n+2){ border-bottom: none; }
-    .site-header { padding: 0 1rem; gap: 0.75rem; }
-    .header-tag  { display: none; }
-  }
+@media (max-width: 580px) {
+  .options-grid { grid-template-columns: 1fr; }
+  .header { padding: 0 1rem; }
+  .header-tag { display: none; }
+}
 </style>
 </head>
 <body>
 
-<header class="site-header">
+<header class="header">
   <div class="logo-badge">
     <div class="logo-cross"></div>
     <span class="logo-text">SEHS · PERFORMANCE</span>
   </div>
-  <span class="header-tag">IB DP · TOPIC A.3.1</span>
+  <span class="header-tag">IB DP · A.3.1</span>
   <div class="header-spacer"></div>
-  <div class="progress-bar-wrap">
-    <span class="progress-label">PROGRESS</span>
-    <div class="progress-dots">
-      <div class="progress-dot"></div>
-      <div class="progress-dot"></div>
-      <div class="progress-dot"></div>
-      <div class="progress-dot"></div>
-      <div class="progress-dot"></div>
+  <div class="progress-wrap hidden" id="progressWrap">
+    <span class="progress-label" id="progressLabel">0 / 10</span>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
     </div>
   </div>
 </header>
 
 <main class="wrapper">
 
-  <section class="hero">
-    <div class="hero-overline">OPERATION COACH · QUALIFYING MISSION</div>
-    <h1 class="hero-title">Design the plan<br>of a <span class="accent">champion.</span></h1>
-    <p class="hero-subtitle">
-      You have just been hired as a high-performance coach. You have full access to
-      your athlete's dossier. Your mission: use what you already know about muscle
-      physiology and energy systems to make real training decisions.
+  <!-- START -->
+  <div id="startScreen">
+    <div class="eyebrow">A.3.1 · Qualities of training · AI-powered review</div>
+    <h1 class="hero-title">Learn the rules<br>coaches <span class="accent">live by.</span></h1>
+    <p class="hero-sub">
+      This review introduces the <strong>training principles of A.3.1</strong> by connecting them
+      to the body systems and energy science you already know from A.1 and A.2.
+      Answer each question and receive <strong>instant AI feedback</strong> aligned to the syllabus —
+      no waiting for your teacher.
     </p>
-  </section>
-
-  <div class="dossier">
-    <div class="dossier-header">
-      <span class="dossier-stamp">CONFIDENTIAL</span>
-      <span class="dossier-title">ATHLETE DOSSIER · REF: #LT-400</span>
-    </div>
-    <div class="dossier-body">
-      <div class="athlete-avatar">
-        <div class="avatar-circle">LT</div>
-        <div class="athlete-name">LUCÍA TORRES</div>
-        <div class="athlete-sport">400M FLAT · SPRINT</div>
-      </div>
-      <div class="athlete-stats">
-        <div class="stat-cell"><div class="stat-label">Age</div><div class="stat-value">19 years</div></div>
-        <div class="stat-cell"><div class="stat-label">Personal best</div><div class="stat-value amber">54.8 s</div></div>
-        <div class="stat-cell"><div class="stat-label">Season target</div><div class="stat-value teal">52.5 s</div></div>
-        <div class="stat-cell"><div class="stat-label">VO₂ max</div><div class="stat-value">52 ml/kg/min</div></div>
-        <div class="stat-cell"><div class="stat-label">Type I fibres</div><div class="stat-value">48%</div></div>
-        <div class="stat-cell"><div class="stat-label">Type II fibres</div><div class="stat-value red">52%</div></div>
-        <div class="stat-cell"><div class="stat-label">Experience</div><div class="stat-value">3 years</div></div>
-        <div class="stat-cell"><div class="stat-label">Current status</div><div class="stat-value amber">Plateaued</div></div>
-        <div class="stat-cell"><div class="stat-label">Previous injuries</div><div class="stat-value">Hamstring strain</div></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="ecg-line" aria-hidden="true">
-    <svg class="ecg-svg" viewBox="0 0 800 36" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-      <polyline
-        points="0,18 80,18 100,18 110,4 120,32 130,4 140,28 150,18 230,18 250,18 260,6 268,30 274,6 280,24 286,18 360,18 380,18 390,4 400,32 410,4 420,28 430,18 510,18 530,18 540,6 548,30 554,6 560,24 566,18 640,18 660,18 670,4 680,32 690,4 700,28 710,18 790,18 800,18"
-        stroke="#0a7c6a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/>
-    </svg>
-  </div>
-
-  <div class="mission-box">
-    <div class="mission-label">▶ Your mission as a coach</div>
-    <p class="mission-text">
-      Lucía has been training for <strong>6 months without a structured plan</strong> and her times
-      have stalled. Your job is to answer the <strong>5 problems</strong> in this dossier using your
-      knowledge of anatomy (A.1) and musculoskeletal physiology (A.2). You don't need to know
-      what "training principles" are yet — <strong>you are going to deduce them yourself</strong> through
-      these cases.
-    </p>
-  </div>
-
-  <div class="section-divider"><div class="line"></div><div class="label">Student identification</div><div class="line"></div></div>
-
-  <div class="student-form">
-    <div class="form-group">
-      <label class="form-label" for="studentName">Full name</label>
-      <input type="text" id="studentName" class="form-input" placeholder="Type your full name">
-    </div>
-    <div class="form-group">
-      <label class="form-label" for="studentClass">Year / Group</label>
-      <input type="text" id="studentClass" class="form-input" placeholder="e.g. Year 12 · Group A">
-    </div>
-  </div>
-
-  <div class="section-divider"><div class="line"></div><div class="label">Training problems</div><div class="line"></div></div>
-
-  <!-- PROBLEM 1 -->
-  <div class="problem-card">
-    <div class="problem-header">
-      <div class="problem-number">01</div>
-      <div class="problem-meta">
-        <div class="problem-tag">Concept at play · A.2 — Muscle fibre types</div>
-        <div class="problem-title">The wrong training plan</div>
-      </div>
-    </div>
-    <div class="problem-body">
-      <div class="problem-scenario">
-        <em>Lucía's previous coach had her performing 3 weekly sessions of heavy back squats at
-        80–90% of her 1RM (one-repetition maximum). Her maximal strength improved considerably,
-        but her 400m time barely changed throughout the entire season.</em>
-      </div>
-      <p class="problem-question">
-        Using your knowledge of muscle fibre types (Type I, IIa, IIx) and the energy systems
-        from Topic A.2, why do you think improving maximal strength did not translate into a
-        better 400m performance? What type of training would be more appropriate for a 400m event?
+    <div class="mission-box">
+      <div class="mission-label">▶ What you will practise</div>
+      <p class="mission-text">
+        <strong>Specificity · Progressive overload · Recovery · Variety · Reversibility · Periodization.</strong>
+        These six principles govern every training programme — and all of them have a physiological
+        reason behind them. Your job is to start uncovering those reasons.
       </p>
-      <div class="hint-chips">
-        <span class="hint-chip">💡 A.2 — Type I vs Type II fibres</span>
-        <span class="hint-chip">💡 A.2 — Glycolytic energy system</span>
-        <span class="hint-chip">💡 A.1 — Lower-limb muscles</span>
-      </div>
-      <textarea class="answer-box" id="r1" placeholder="Write your analysis here. Consider: which fibres does maximal strength training recruit? Which fibres does Lucía actually need for the 400m?..." rows="6"></textarea>
-      <div class="char-count"><span id="c1">0</span> words</div>
+    </div>
+    <div class="chips-row">
+      <span class="chip chip-g">Specificity</span>
+      <span class="chip chip-r">Progressive overload (F.I.D.)</span>
+      <span class="chip chip-a">Recovery &amp; rest</span>
+      <span class="chip chip-a">Periodization</span>
+      <span class="chip chip-r">Reversibility</span>
+      <span class="chip chip-g">Variety</span>
+      <span class="chip chip-a">Macro / meso / microcycles</span>
+      <span class="chip chip-r">Overreaching &amp; overtraining</span>
+      <span class="chip chip-g">Individual differences</span>
+    </div>
+    <div class="divider"><div class="line"></div><div class="lbl">Enter your name to begin</div><div class="line"></div></div>
+    <div class="name-block">
+      <label class="name-label" for="nameInput">Student name</label>
+      <input type="text" id="nameInput" class="name-input" placeholder="e.g. Lucía Torres">
+      <button class="btn-primary" onclick="startReview()">Start review →</button>
     </div>
   </div>
 
-  <!-- PROBLEM 2 -->
-  <div class="problem-card">
-    <div class="problem-header">
-      <div class="problem-number">02</div>
-      <div class="problem-meta">
-        <div class="problem-tag">Concept at play · A.2 — Muscle adaptation</div>
-        <div class="problem-title">The invisible plateau</div>
-      </div>
-    </div>
-    <div class="problem-body">
-      <div class="problem-scenario">
-        <em>Eight weeks ago you designed a session for Lucía: 4 × 400m at 75% effort, three times
-        per week. During the first three weeks her times improved week on week. For the past five
-        weeks, however, performance has completely levelled off. Lucía also tells you the sessions
-        now feel "easy".</em>
-      </div>
-      <p class="problem-question">
-        What has happened physiologically in Lucía's muscles to explain the lack of further
-        improvement? What change or changes would you make to her training to trigger new
-        adaptations? Justify your answer using concepts from A.2 (muscle adaptation,
-        stimulation threshold).
-      </p>
-      <div class="hint-chips">
-        <span class="hint-chip">💡 A.2 — Muscle protein synthesis</span>
-        <span class="hint-chip">💡 A.2 — Stimulation threshold</span>
-        <span class="hint-chip">💡 Think: what actually causes adaptation?</span>
-      </div>
-      <textarea class="answer-box" id="r2" placeholder="The muscle has already adapted to that stimulus. What would you need to change for it to adapt again?..." rows="6"></textarea>
-      <div class="char-count"><span id="c2">0</span> words</div>
-    </div>
+  <!-- QUIZ -->
+  <div id="quizScreen" class="hidden">
+    <div id="qContainer"></div>
   </div>
 
-  <!-- PROBLEM 3 -->
-  <div class="problem-card">
-    <div class="problem-header">
-      <div class="problem-number">03</div>
-      <div class="problem-meta">
-        <div class="problem-tag">Concept at play · A.2 — Atrophy &amp; detraining</div>
-        <div class="problem-title">The forced break</div>
+  <!-- SUMMARY -->
+  <div id="summaryScreen" class="summary">
+    <div class="divider"><div class="line"></div><div class="lbl">Review complete</div><div class="line"></div></div>
+    <div class="score-panel">
+      <div class="score-circle" id="scoreCircle">
+        <div class="score-big" id="scoreNum">—</div>
+        <div class="score-of">/ 10</div>
       </div>
+      <h2 class="summary-title" id="summaryTitle"></h2>
+      <p class="summary-msg" id="summaryMsg"></p>
     </div>
-    <div class="problem-body">
-      <div class="problem-scenario">
-        <em>Lucía suffered a medial hamstring strain and was unable to train for 7 weeks. On her
-        return, her times are significantly worse than before the injury. She also reports that her
-        legs "feel different" — heavier and far less explosive.</em>
-      </div>
-      <p class="problem-question">
-        Using your knowledge of muscle physiology (A.2), explain what changes have occurred in
-        Lucía's musculature during those 7 weeks of inactivity. How would you plan her return to
-        training? Why would it be inappropriate to restart immediately at the same volume and
-        intensity as before the injury?
-      </p>
-      <div class="hint-chips">
-        <span class="hint-chip">💡 A.2 — Muscle atrophy</span>
-        <span class="hint-chip">💡 A.2 — Loss of mitochondria</span>
-        <span class="hint-chip">💡 A.1 — Connective tissue</span>
-      </div>
-      <textarea class="answer-box" id="r3" placeholder="Think about what happens to a muscle that is not used for weeks. What structures change? Which capacities are lost, and in what order?..." rows="6"></textarea>
-      <div class="char-count"><span id="c3">0</span> words</div>
+    <div class="breakdown-grid" id="breakdownGrid"></div>
+    <div class="center">
+      <button class="btn-primary" onclick="restartReview()">↺ Try again</button>
     </div>
-  </div>
-
-  <!-- PROBLEM 4 -->
-  <div class="problem-card">
-    <div class="problem-header">
-      <div class="problem-number">04</div>
-      <div class="problem-meta">
-        <div class="problem-tag">Concept at play · A.2 — Training stimulus variables</div>
-        <div class="problem-title">Design the training week</div>
-      </div>
-    </div>
-    <div class="problem-body">
-      <div class="problem-scenario">
-        <em>Lucía has recovered and you want to design her next 4-week training block. You must
-        make decisions about 4 key variables for each session: (F) how often she trains,
-        (I) at what intensity, (T) how long each session lasts, and (T) what type of exercise
-        she performs.</em>
-      </div>
-      <p class="problem-question">
-        For each of the 4 variables (F · I · T · T), explain what factors you would consider
-        when making the decision for Lucía. For example: why should she not train all 7 days of
-        the week? Why not always at 100% intensity? Justify your reasoning with knowledge from
-        A.1 and A.2 where possible.
-      </p>
-      <div class="hint-chips">
-        <span class="hint-chip">💡 F — Frequency</span>
-        <span class="hint-chip">💡 I — Intensity</span>
-        <span class="hint-chip">💡 T — Time / duration</span>
-        <span class="hint-chip">💡 T — Type of exercise</span>
-        <span class="hint-chip">💡 A.2 — Muscle recovery</span>
-      </div>
-      <textarea class="answer-box" id="r4" placeholder="Analyse each variable separately (F, I, T, T). What determines how many days she trains? What determines how hard?..." rows="8"></textarea>
-      <div class="char-count"><span id="c4">0</span> words</div>
-    </div>
-  </div>
-
-  <!-- PROBLEM 5 -->
-  <div class="problem-card">
-    <div class="problem-header">
-      <div class="problem-number">05</div>
-      <div class="problem-meta">
-        <div class="problem-tag">Synthesis · Deducing the principles</div>
-        <div class="problem-title">Name the rules of the game</div>
-      </div>
-    </div>
-    <div class="problem-body">
-      <div class="problem-scenario">
-        <em>You have solved four real training cases. In each one you made decisions grounded in
-        physiology. Now it is time to make explicit what you have already learnt intuitively.</em>
-      </div>
-      <p class="problem-question">
-        Reviewing your four previous answers, can you identify between 3 and 5 general "rules"
-        or principles that any coach should follow when designing a training programme? Try to
-        give each one a name (you can invent names if you don't know them yet) and briefly
-        explain what each one means.
-      </p>
-      <div class="hint-chips">
-        <span class="hint-chip">💡 Problem 1 → what type of exercise?</span>
-        <span class="hint-chip">💡 Problem 2 → what happens over time?</span>
-        <span class="hint-chip">💡 Problem 3 → what happens without training?</span>
-        <span class="hint-chip">💡 Problem 4 → which variables do I control?</span>
-      </div>
-      <textarea class="answer-box" id="r5" placeholder='Write your list of principles here. Example: "Rule 1 — Training must resemble competition because..."' rows="8"></textarea>
-      <div class="char-count"><span id="c5">0</span> words</div>
-    </div>
-  </div>
-
-  <div class="submit-zone">
-    <p class="submit-note">// Review your answers before submitting · Data is saved to the class register</p>
-    <button class="submit-btn" id="submitBtn" onclick="submitForm()">
-      <svg class="submit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-        <polyline points="22 2 15 22 11 13 2 9 22 2"/>
-      </svg>
-      Submit dossier to register
-    </button>
-    <div class="status-msg" id="statusMsg"></div>
   </div>
 
 </main>
 
-<footer class="site-footer">
-  <span class="footer-left">SEHS · IB DP · TOPIC A.3.1 — TRAINING QUALITIES</span>
-  <span class="footer-right">PBL Activity · <span id="year"></span></span>
-</footer>
-
 <script>
-// ── CONFIGURATION ─────────────────────────────────────────────────
-// 1. Create a Google Sheet in your Drive
-// 2. Open Apps Script  (Extensions › Apps Script)
-// 3. Paste the contents of apps-script.gs and save
-// 4. Deploy › New deployment › Web app › Access: Anyone
-// 5. Copy the deployment URL and paste it below
-const SCRIPT_URL = https://script.google.com/macros/s/AKfycbwCenICe_v3V9oD_j-Z_UkRVuYKLsSPlIBTuFkMLyFj0hmfyAJYpCsAG9kC_7ysq33s/exec;
-// ──────────────────────────────────────────────────────────────────
+const QUESTIONS = [
+  {
+    id:1, topic:'Specificity', type:'mcq',
+    text:'A 400m sprinter spends 6 months training exclusively by jogging at a comfortable 60–65% HRmax for 60 minutes per session. Her aerobic fitness improves, but her 400m race time barely changes. Which training principle does this scenario most directly illustrate — and why does the problem occur?',
+    options:[
+      'Reversibility — her sprint adaptations from previous training have decayed during this period',
+      'Specificity — aerobic slow-twitch training improves the oxidative system, but the 400m relies primarily on the phosphagen and glycolytic systems',
+      'Overtraining — too much volume has suppressed fast-twitch fibre recruitment',
+      'Progressive overload — she has not increased the frequency of her sessions sufficiently'
+    ],
+    correct:1,
+    explanation:'SPECIFICITY: the body adapts specifically to the demands placed on it. A 400m race (45–55 s at near-maximal effort) is dominated by the phosphagen and anaerobic glycolytic systems with fast-twitch (Type IIa/IIx) fibres. Slow jogging trains the oxidative system and slow-twitch fibres exclusively — a fundamentally different energy pathway. Adaptations in one system do not automatically transfer to another. This is why training must mirror the actual physiological demands of the target event.'
+  },
+  {
+    id:2, topic:'Specificity', type:'short',
+    text:'A football (soccer) midfielder wants to improve performance. Using the principle of specificity and your knowledge of A.2.3 (energy systems and the energy continuum), explain what physiological demands you would analyse BEFORE designing the programme, and give TWO specific examples of training sessions that would respect specificity for this athlete.',
+    placeholder:'Think about what a midfielder actually does during a match — the mix of sprint efforts, jogging, and standing — and which energy systems that calls on...',
+    rubric:`Award marks for:
+- Demand analysis: football is intermittent — repeated short high-intensity sprints (phosphagen/glycolytic), sustained medium-intensity running (oxidative), and recovery periods. No single system dominates; it is a mixed-energy sport.
+- Any TWO of: HIIT with work:rest ratios matching match play (e.g. 4-5s sprints, 20-30s rest); small-sided games (replicating real match demands including decision-making); repeated sprint ability drills; lactate threshold runs to improve lactate clearance between sprint efforts; position-specific drill sets.
+- Strong answers reference which energy system each session targets and WHY that is relevant to a midfielder's role (covering most distance, requiring both aerobic base and repeated sprint capacity).
+- Key concept: training must mirror the energy continuum profile of the specific sport and position.`
+  },
+  {
+    id:3, topic:'Progressive overload', type:'mcq',
+    text:'A swimmer improves rapidly during the first 5 weeks of a new training block. From week 6, following exactly the same sessions, all improvement stops. Post-session lactate readings are lower than week 1, and sessions feel noticeably easier. What is the physiological explanation for this plateau?',
+    options:[
+      'She is overtraining — elevated cortisol is suppressing hormonal adaptation signals',
+      'Her cardiovascular system has reached its absolute genetic ceiling and cannot adapt further',
+      'The training stimulus no longer exceeds her current fitness level — no overload stimulus, no adaptation signal',
+      'Muscle glycogen stores have permanently depleted, reducing training quality'
+    ],
+    correct:2,
+    explanation:'PROGRESSIVE OVERLOAD: the body adapts only when a training stimulus exceeds current capacity. After 5 weeks, stroke volume has increased, cardiac output improved, and lactate clearance is more efficient — the same workload no longer constitutes a physiological overload. The molecular adaptation signals (cellular stress, calcium signalling, hypoxic pathways) are absent. To drive further adaptation, at least one component of F.I.D. (Frequency, Intensity, or Duration) must be progressively increased.'
+  },
+  {
+    id:4, topic:'Progressive overload', type:'short',
+    text:'Using F.I.D. (Frequency, Intensity, Duration) as a framework, explain how you would apply progressive overload over a 4-week block to improve a beginner runner\'s aerobic capacity. Justify each manipulation with a physiological reason drawn from A.1.3 or A.2.3.',
+    placeholder:'Take each component of F.I.D. in turn. For each one, say what you would change — then explain why that change triggers a specific physiological adaptation in the cardiovascular or energy systems...',
+    rubric:`Award marks for any well-justified combination of:
+FREQUENCY: increasing sessions per week (e.g. 3→4) → more frequent stimulus maintains elevated cardiac and mitochondrial adaptation signals; allows greater cumulative training volume.
+INTENSITY: increasing pace or % HRmax (e.g. 65%→75%) → pushes closer to lactate inflection point → stronger stimulus for mitochondrial biogenesis, capillarisation, and stroke volume increase (A.2.3, A.1.3).
+DURATION: increasing session length (e.g. 25→35 min) → greater glycogen depletion → stronger signal for glycogen resynthesis enzyme upregulation and increased fat oxidation capacity.
+Key physiology (A.1.3): cardiac hypertrophy and plasma volume expansion require sustained overload to continue developing.
+Key physiology (A.2.3): VO₂ max improves when intensity is sufficient to stress the aerobic ceiling; mitochondrial density responds to volume.
+Strong answers note: only ONE variable should change per week to avoid overtraining risk; changes should be gradual (~10% per week is a common guideline).`
+  },
+  {
+    id:5, topic:'Recovery', type:'mcq',
+    text:'A coach adds a 4th hard session to an athlete\'s weekly plan, cutting rest days from 3 to 1. After two weeks the athlete reports persistently heavy legs, worsening times, and disrupted sleep. Blood tests show elevated cortisol and suppressed testosterone. Which principle has been violated, and what is the specific physiological process being disrupted?',
+    options:[
+      'Specificity — the extra session trains the wrong energy system for the athlete\'s event',
+      'Variety — repeating the same session type causes neural fatigue and motivational burnout',
+      'Recovery — EPOC cannot complete between sessions; protein repair, glycogen resynthesis and hormonal restoration accumulate as chronic deficits',
+      'Periodization — the macrocycle structure does not align with the competition calendar'
+    ],
+    correct:2,
+    explanation:'RECOVERY (rest principle): adaptation happens between sessions, not during them. EPOC\'s slow phase (A.2.3) includes protein synthesis, glycogen resynthesis, and hormonal return to baseline — processes requiring 24–72 hours depending on intensity. When the next session begins before these complete, damage accumulates. Chronically elevated cortisol (catabolic: breaks down muscle protein) combined with suppressed testosterone (anabolic) signals the transition from beneficial overreaching toward overtraining syndrome — a state where performance continues to fall even with rest.'
+  },
+  {
+    id:6, topic:'Reversibility', type:'mcq',
+    text:'An athlete suffers an injury and cannot train for 6 weeks. On returning, her VO₂ max has dropped from 52 to 45 ml/kg/min and her resting heart rate has risen from 58 to 67 bpm. Which statement best explains these specific changes?',
+    options:[
+      'Her muscles have permanently lost Type I fibres, which the body cannot regenerate after inactivity',
+      'Without training stimulus: plasma volume falls, stroke volume decreases, and oxidative enzyme activity regresses — the SAID principle operates in reverse',
+      'She has developed a permanent hormonal deficiency from lack of exercise that reduces cardiac output irreversibly',
+      'The immune system has attacked cardiac muscle tissue during the period of inactivity'
+    ],
+    correct:1,
+    explanation:'REVERSIBILITY ("use it or lose it"): training adaptations are not permanent. Without stimulus: plasma volume drops within days (requiring the heart to beat faster to maintain cardiac output → elevated resting HR); stroke volume decreases; mitochondrial density and oxidative enzyme activity fall; capillarisation reduces. VO₂ max typically declines 4–14% within 3–4 weeks of inactivity. Cardiovascular adaptations are lost faster than muscular ones. This is why returning athletes must rebuild gradually rather than immediately resuming pre-injury loads.'
+  },
+  {
+    id:7, topic:'Reversibility', type:'short',
+    text:'Using the principles of reversibility and progressive overload together, explain why it would be dangerous for the injured athlete above to immediately resume at her pre-injury training volume and intensity. How would you structure her return to training over the first two weeks?',
+    placeholder:'Think about what has changed in her cardiovascular and muscular systems after 6 weeks of inactivity. Then apply the logic of progressive overload — but starting from a lower baseline than before...',
+    rubric:`Award marks for:
+DANGER of immediate return:
+- Cardiovascular regression: lower stroke volume, less plasma volume → cardiac output cannot meet previous training demands → excessive fatigue, hypoxia to working muscles
+- Musculoskeletal deconditioning: connective tissue (tendons, ligaments) also weakens → injury risk increases sharply if loading jumps suddenly (especially relevant given she already has an injury history)
+- Metabolic regression: reduced oxidative enzyme capacity → lactate inflection point has shifted left → rapid lactate accumulation at intensities she previously tolerated
+- Risk of triggering overtraining syndrome immediately if resuming old load with a deconditioned physiological system
 
-document.getElementById('year').textContent = new Date().getFullYear();
+STRUCTURED RETURN (weeks 1–2):
+- Week 1: ~50–60% of previous volume and intensity; focus on aerobic base (low-intensity sessions to reconditioning cardiovascular system); full recovery between sessions
+- Week 2: gradual increase (approx. 10–20% rule); add one slightly higher-intensity session; monitor HR response and perceived exertion carefully
+- Principle: treat her as if she is closer to a beginner than to her pre-injury level; use baseline measurements to set new starting point (A.3.1.1: measuring baseline values is an important component of programme design).`
+  },
+  {
+    id:8, topic:'Periodization', type:'mcq',
+    text:'A coach divides the full annual training plan into: an 8-month progressive base-building phase, a 3-month competition-specific sharpening phase, and a 1-month active recovery phase. This structure is an example of which concept, and what is its primary purpose?',
+    options:[
+      'A microcycle — organising the week-by-week variation in session intensity and type',
+      'A macrocycle — systematically planning training across an entire season to peak performance at the right moment',
+      'A mesocycle — a 3–6 week training block targeting one specific physiological quality at a time',
+      'Progressive overload — systematically increasing training load across the year to avoid plateaus'
+    ],
+    correct:1,
+    explanation:'PERIODIZATION is the systematic, long-term organisation of training into structured time blocks. A MACROCYCLE represents the entire annual (or multi-year) plan. Within it sit MESOCYCLES (typically 3–6 week blocks each targeting one physiological quality) and MICROCYCLES (weekly session structures). Periodization ensures progressive fitness development, planned recovery, variety, and that peak performance arrives at the most important competition. It inherently incorporates multiple other training principles within a single organised framework.'
+  },
+  {
+    id:9, topic:'Overreaching & overtraining', type:'short',
+    text:'Distinguish between OVERREACHING and OVERTRAINING SYNDROME. Why is overreaching sometimes intentional in a well-designed training programme, while overtraining syndrome is always harmful? Use physiological evidence from A.1 or A.2 to support your answer.',
+    placeholder:'Both involve doing more than the body can immediately cope with — but they differ in severity, duration, and outcome. What does each look like? How does the possibility of recovery change the picture?',
+    rubric:`Award marks for:
+OVERREACHING (functional):
+- Short-term increase in training load that temporarily exceeds recovery capacity
+- Athlete shows performance dip, fatigue, and muscle soreness for a few days to ~1 week
+- FULLY reversible with 1–2 weeks of reduced load (taper) → followed by supercompensation: performance rises ABOVE previous baseline
+- Intentionally used in training: "loading weeks" or "shock blocks" within a mesocycle
+- Physiological basis: temporary EPOC accumulation, partial glycogen depletion, mild hormonal disruption (A.2.3, A.1.1) — all reversible within the recovery window
 
-const fields = ['r1','r2','r3','r4','r5'];
-fields.forEach((id, i) => {
-  const ta      = document.getElementById(id);
-  const counter = document.getElementById('c' + (i + 1));
-  ta.addEventListener('input', () => {
-    const words = ta.value.trim().split(/\s+/).filter(w => w.length > 0).length;
-    counter.textContent = words;
-    updateProgress();
-  });
-});
+OVERTRAINING SYNDROME:
+- Prolonged or severe overreaching without adequate recovery → accumulated, chronic physiological damage
+- Persistently elevated cortisol (catabolic), suppressed testosterone/growth hormone (anabolic), sympathetic nervous system dysregulation (A.1.1)
+- Performance continues to fall even with extended rest; full recovery can take weeks to months
+- Additional symptoms: chronic fatigue, mood disturbances, immunosuppression, sleep disruption
+- Always harmful — no performance benefit; requires medical management in severe cases
 
-function updateProgress() {
-  const dots = document.querySelectorAll('.progress-dot');
-  fields.forEach((id, i) => {
-    const words = document.getElementById(id).value.trim().split(/\s+/).filter(w => w.length > 0).length;
-    dots[i].classList.remove('active', 'done');
-    if      (words >= 30) dots[i].classList.add('done');
-    else if (words >   0) dots[i].classList.add('active');
-  });
+Key distinction: DURATION of insufficient recovery separates the two. Strong answers cite EPOC (A.2.3) and hormonal markers (A.1.1) as specific physiological evidence.`
+  },
+  {
+    id:10, topic:'Individual differences', type:'short',
+    text:'Two athletes complete an identical 12-week aerobic training programme with consistent effort. Athlete A improves her VO₂ max by 15%; Athlete B improves by only 3%. Using A.3.1 and relevant content from A.1 or A.2, explain why identical training can produce very different adaptations, and identify at least THREE factors a coach must consider when individualising a training programme.',
+    placeholder:'Why do people respond so differently to the same training? Think about genetics, hormones, age, sex, starting fitness level — and what the syllabus says about tailoring programmes to the individual...',
+    rubric:`Award marks for:
+WHY RESPONSES DIFFER:
+- Genetics: "responders" vs "non-responders" — heritable variation in trainability (mitochondrial biogenesis response, cardiac morphology potential, fibre type ratios)
+- Baseline fitness: athletes closer to their genetic ceiling have smaller absolute room for improvement — diminishing returns
+- Hormonal environment: testosterone and oestrogen levels affect protein synthesis rate, glycogen storage capacity, and cardiac adaptation potential (A.1.1)
+- Muscle fibre type distribution (largely genetic): higher Type I proportion → greater aerobic adaptability
+
+THREE FACTORS FOR INDIVIDUALISED PROGRAMME (any three well-explained):
+1. Current fitness level / baseline values → sets the correct starting point and overload level (A.3.1.1 explicitly states this)
+2. Age and sex differences including reproductive status → affects recovery speed, hormonal milieu, bone density, and injury risk
+3. Phase of the menstrual cycle → oestrogen spares glycogen and affects joint laxity; progesterone raises resting temperature and affects sleep quality (A.1.1 reproductive hormones)
+4. Phase of the macrocycle → training content must align with proximity to competition; intensity and volume vary accordingly
+5. Training history → beginners adapt fastest; well-trained athletes need greater novelty and intensity to keep improving
+6. Genetic responder status → realistic goal-setting requires understanding individual potential, not just comparing to population norms`
+  }
+];
+
+let currentQ = 0, score = 0, studentName = '', answered = [];
+
+function startReview() {
+  const n = document.getElementById('nameInput');
+  if (!n.value.trim()) { n.classList.add('error'); n.focus(); return; }
+  studentName = n.value.trim();
+  currentQ = 0; score = 0; answered = [];
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  document.getElementById('progressWrap').classList.remove('hidden');
+  renderQ();
 }
 
-async function submitForm() {
-  const name  = document.getElementById('studentName').value.trim();
-  const clase = document.getElementById('studentClass').value.trim();
-  const r1    = document.getElementById('r1').value.trim();
-  const r2    = document.getElementById('r2').value.trim();
-  const r3    = document.getElementById('r3').value.trim();
-  const r4    = document.getElementById('r4').value.trim();
-  const r5    = document.getElementById('r5').value.trim();
-  const btn   = document.getElementById('submitBtn');
+function renderQ() {
+  updateProgress();
+  const q = QUESTIONS[currentQ];
+  const tagStyles = {
+    'Specificity':                 'color:#0a7c6a; background:#d9f2ec; border-color:#5bbfaa',
+    'Progressive overload':        'color:#c1121f; background:#fde8ea; border-color:#f5a0a6',
+    'Recovery':                    'color:#b56a00; background:#fff4d9; border-color:#e8c070',
+    'Reversibility':               'color:#0a7c6a; background:#d9f2ec; border-color:#5bbfaa',
+    'Periodization':               'color:#b56a00; background:#fff4d9; border-color:#e8c070',
+    'Overreaching & overtraining': 'color:#c1121f; background:#fde8ea; border-color:#f5a0a6',
+    'Individual differences':      'color:#0d1f3c; background:#eef2f7; border-color:#c5cedd',
+  };
+  const ts = tagStyles[q.topic] || 'color:var(--muted);background:var(--bg-inset);border-color:var(--border)';
 
-  document.getElementById('statusMsg').className = 'status-msg';
-
-  if (!name)                             { showStatus('error', '⚠  Student name is required.');                        return; }
-  if (!clase)                            { showStatus('error', '⚠  Year / group is required.');                        return; }
-  if (!r1 || !r2 || !r3 || !r4 || !r5) { showStatus('error', '⚠  Please complete all 5 answers before submitting.'); return; }
-  if (SCRIPT_URL === 'PASTE_YOUR_APPS_SCRIPT_URL_HERE') {
-    showStatus('error', '⚠  Apps Script URL not configured. Contact your teacher.');
-    return;
+  let body = '';
+  if (q.type === 'mcq') {
+    body = `
+      <div class="options-grid" id="optGrid">
+        ${q.options.map((o,i) => `
+          <button class="opt-btn" id="opt${i}" onclick="pickOption(${i})">
+            <span class="opt-letter">${String.fromCharCode(65+i)}</span>
+            <span>${o}</span>
+          </button>`).join('')}
+      </div>
+      <div class="feedback-box" id="fb"></div>
+      <div class="q-actions hidden" id="nextRow">
+        <span></span>
+        <button class="btn-primary" onclick="goNext()">${currentQ < QUESTIONS.length-1 ? 'Next question →' : 'See results →'}</button>
+      </div>`;
+  } else {
+    body = `
+      <textarea class="answer-ta" id="ta" placeholder="${q.placeholder}"
+        oninput="countWords(this,'wc')"></textarea>
+      <div class="word-count"><span id="wc">0</span> words</div>
+      <div class="q-actions" id="actRow">
+        <button class="btn-ghost" id="skipBtn" onclick="skipQ()">Skip</button>
+        <button class="btn-primary" id="submitBtn" onclick="submitAnswer()">Get AI feedback →</button>
+      </div>
+      <div class="feedback-box" id="fb"></div>
+      <div class="q-actions hidden" id="nextRow">
+        <span></span>
+        <button class="btn-primary" onclick="goNext()">${currentQ < QUESTIONS.length-1 ? 'Next question →' : 'See results →'}</button>
+      </div>`;
   }
 
-  btn.disabled = true;
-  showStatus('loading', '↻  Submitting dossier to the register… please wait.');
+  document.getElementById('qContainer').innerHTML = `
+    <div class="q-card">
+      <div class="q-head">
+        <span class="q-num">QUESTION ${q.id} OF ${QUESTIONS.length}</span>
+        <span class="q-topic-tag" style="${ts}">${q.topic}</span>
+        <span class="q-type-tag">${q.type === 'mcq' ? '◈ MULTIPLE CHOICE' : '✎ SHORT ANSWER'}</span>
+      </div>
+      <div class="q-body">
+        <p class="q-text">${q.text}</p>
+        ${body}
+      </div>
+    </div>`;
+}
 
-  const body = new URLSearchParams({
-    nombre:     name,
-    curso:      clase,
-    respuesta1: r1,
-    respuesta2: r2,
-    respuesta3: r3,
-    respuesta4: r4,
-    respuesta5: r5,
-    timestamp:  new Date().toISOString()
-  });
+function pickOption(idx) {
+  const q = QUESTIONS[currentQ];
+  document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+  const ok = idx === q.correct;
+  document.getElementById('opt'+idx).classList.add(ok ? 'correct' : 'wrong');
+  if (!ok) document.getElementById('opt'+q.correct).classList.add('missed');
+  answered.push({ correct: ok, topic: q.topic });
+  if (ok) score++;
+  const fb = document.getElementById('fb');
+  fb.className = `feedback-box show ${ok ? 'correct' : 'wrong'}`;
+  fb.innerHTML = `<div class="fb-label ${ok ? 'teal' : 'red'}">${ok ? '✓ Correct' : '✗ Incorrect'}</div><div class="fb-text">${q.explanation}</div>`;
+  document.getElementById('nextRow').classList.remove('hidden');
+}
+
+async function submitAnswer() {
+  const ta = document.getElementById('ta');
+  const words = ta.value.trim().split(/\s+/).filter(w=>w).length;
+  if (words < 10) { ta.classList.add('error'); ta.focus(); return; }
+  const q = QUESTIONS[currentQ];
+  document.getElementById('submitBtn').disabled = true;
+  document.getElementById('skipBtn').style.display = 'none';
+  ta.disabled = true;
+  const fb = document.getElementById('fb');
+  fb.className = 'feedback-box loading show';
+  fb.innerHTML = `<div class="fb-label amber">▶ AI is reading your answer</div><div class="fb-text"><span class="dots"><span></span><span></span><span></span></span></div>`;
 
   try {
-    await fetch(SCRIPT_URL, {
-      method:  'POST',
-      mode:    'no-cors',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body:    body.toString()
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: `You are an experienced IB DP Sports, Exercise and Health Science (SEHS) teacher giving formative feedback on a student's short-answer response about Topic A.3.1 (Qualities of Training) and its physiological foundations in A.1 and A.2.
+
+Your feedback must follow this exact structure:
+1. Open with a quality label in brackets on its own: [Strong], [Developing], or [Needs more detail].
+2. 2–3 sentences on what the student got RIGHT — name the specific syllabus concepts they demonstrated.
+3. 2–3 sentences on the most important GAPS — specific A.3.1 (or A.1/A.2) content they missed or explained imprecisely.
+4. ONE precise revision tip that references a specific syllabus section (e.g. "Re-read A.2.3.4 on EPOC and connect it explicitly to why rest days are non-negotiable.").
+
+Keep the whole response under 190 words. Speak directly to the student. Be encouraging but academically rigorous.
+
+Marking rubric for this question:
+${q.rubric}`,
+        messages: [{ role:'user', content:`Question: ${q.text}\n\nStudent answer: ${ta.value.trim()}` }]
+      })
     });
-    showStatus('success',
-      '✓  Dossier submitted successfully to the class register.\n' +
-      '   Student: ' + name + '  |  Group: ' + clase + '\n' +
-      '   ' + new Date().toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })
-    );
-    btn.textContent = '✓  Submitted';
-  } catch (err) {
-    showStatus('error', '✗  Connection error. Check your internet access and try again.\n   Detail: ' + err.message);
-    btn.disabled = false;
+    const data = await res.json();
+    const text = data.content?.[0]?.text || 'No feedback received.';
+    const isStrong = text.toLowerCase().includes('[strong]');
+    if (isStrong) score++;
+    answered.push({ correct: isStrong, topic: q.topic });
+    fb.className = 'feedback-box ai show';
+    fb.innerHTML = `<div class="fb-label teal">◈ AI Feedback · ${q.topic}</div><div class="fb-text">${text.replace(/\n/g,'<br>')}</div>`;
+  } catch(e) {
+    answered.push({ correct: false, topic: q.topic });
+    fb.className = 'feedback-box wrong show';
+    fb.innerHTML = `<div class="fb-label red">⚠ Connection error</div><div class="fb-text">Could not reach the AI. Check your connection and retry, or press Next to continue.</div>`;
   }
+  document.getElementById('nextRow').classList.remove('hidden');
 }
 
-function showStatus(type, text) {
-  const msg = document.getElementById('statusMsg');
-  msg.className  = 'status-msg ' + type;
-  msg.textContent = text;
-  msg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+function skipQ() {
+  if (answered.length <= currentQ) answered.push({ correct:false, topic:QUESTIONS[currentQ].topic });
+  advance();
+}
+function goNext() { advance(); }
+function advance() {
+  currentQ++;
+  if (currentQ >= QUESTIONS.length) showSummary(); else renderQ();
+}
+function countWords(ta, id) {
+  document.getElementById(id).textContent = ta.value.trim().split(/\s+/).filter(w=>w).length;
+  ta.classList.remove('error');
+}
+function updateProgress() {
+  document.getElementById('progressFill').style.width = (currentQ/QUESTIONS.length*100)+'%';
+  document.getElementById('progressLabel').textContent = currentQ+' / '+QUESTIONS.length;
+}
+
+function showSummary() {
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('progressWrap').classList.add('hidden');
+  const s = document.getElementById('summaryScreen');
+  s.classList.add('show');
+  const pct = Math.round(score/QUESTIONS.length*100);
+  document.getElementById('scoreNum').textContent = score;
+  const c = document.getElementById('scoreCircle');
+  c.style.borderColor = pct>=80 ? 'var(--teal)' : pct>=60 ? 'var(--amber)' : 'var(--red)';
+  document.getElementById('summaryTitle').textContent =
+    pct>=80 ? `Excellent work, ${studentName}!` : pct>=60 ? `Good start, ${studentName}` : `Keep working, ${studentName}`;
+  document.getElementById('summaryMsg').textContent =
+    pct>=80 ? 'You have a strong grasp of the A.3.1 training principles and their physiological basis. Review any "Developing" feedback before your next class.' :
+    pct>=60 ? 'You understand several principles well. Focus revision on the topics below and look for the physiological reason behind each rule.' :
+    'Several principles need more attention. Go back to your A.3.1 notes and re-read the linked A.1 and A.2 sections that explain WHY each principle exists.';
+
+  const topics = {};
+  answered.forEach(a => {
+    if (!topics[a.topic]) topics[a.topic] = { right:0, total:0 };
+    topics[a.topic].total++;
+    if (a.correct) topics[a.topic].right++;
+  });
+  const colMap = {
+    'Specificity':'var(--teal)', 'Progressive overload':'var(--red)',
+    'Recovery':'var(--amber)', 'Reversibility':'var(--teal)',
+    'Periodization':'var(--amber)', 'Overreaching & overtraining':'var(--red)',
+    'Individual differences':'var(--navy)'
+  };
+  document.getElementById('breakdownGrid').innerHTML = Object.entries(topics).map(([k,v])=>{
+    const p = Math.round(v.right/v.total*100);
+    const col = colMap[k]||'var(--navy)';
+    const scoreCol = p>=60?'var(--teal)':p>=40?'var(--amber)':'var(--red)';
+    return `<div class="bd-card">
+      <div class="bd-topic">${k}</div>
+      <div class="bd-score" style="color:${scoreCol}">${v.right}/${v.total}</div>
+      <div class="bd-bar"><div class="bd-fill" style="width:${p}%;background:${col}"></div></div>
+    </div>`;
+  }).join('');
+}
+
+function restartReview() {
+  document.getElementById('summaryScreen').classList.remove('show');
+  document.getElementById('startScreen').classList.remove('hidden');
+  document.getElementById('nameInput').value = '';
+  document.getElementById('progressFill').style.width = '0%';
 }
 </script>
 </body>
